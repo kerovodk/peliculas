@@ -29,6 +29,7 @@ function marca_(v) { CacheService.getScriptCache().put('v', String(v), 21600); }
 function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
+    if (!p.a) return HtmlService.createHtmlOutputFromFile('pagina').setTitle('Central de Películas').addMetaTag('viewport', 'width=device-width, initial-scale=1');
     if (p.a === 'foto') return sai_(foto_(String(p.id || '')));
     var desde = Number(p.desde) || 0, c = CacheService.getScriptCache().get('v');
     if (desde && c && Number(c) === desde) return sai_({ v: desde, docs: [] });
