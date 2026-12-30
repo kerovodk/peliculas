@@ -2,15 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="Películas"><meta name="theme-color" content="#0e5457"><title>Central de Películas</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Central de Películas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icones/180.png"><link rel="icon" href="icones/192.png"><meta name="theme-color" content="#5cb7b7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Películas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#061a1b);--ink:light-dark(#06292b,#e9f7f7);--dim:light-dark(#3f6365,#a3c6c6);--soft:light-dark(#e1f2f2,#0f3436);--line:light-dark(#b3d8d8,#2a5b5d);--wall:light-dark(#5cb7b7,#1d6b6d);--onwall:light-dark(#06292b,#fff);--slat:light-dark(#4aa4a4,#17595b);--deep:light-dark(#0e5457,#0b3f41);--act:light-dark(#0e6669,#7bd3d2);--onact:light-dark(#fff,#06292b);--hot:#ff7a52;--onhot:#2a0b02;--mv:#c2185b;--mi:#ffc83d;--onmi:#2b1d00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 h2{font-size:28px}h3{font-size:21px}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -63,7 +64,7 @@ body.cad #topo{padding-top:10px}#topo{display:flex;gap:8px}#topo button{flex:non
 #cena{border-radius:10px;overflow:hidden;background:#241c1b;cursor:pointer}#cena svg{display:block;width:100%;height:auto;max-height:62vh}
 .ob{background:var(--hot);color:var(--onhot);border-radius:7px;padding:8px 8px 8px 12px;display:flex;gap:8px;align-items:center;font-weight:500}.ob button{flex:none;background:#fff;color:#2a0b02}
 .pe.dois{grid-template-columns:auto 1fr}.lk{background:none;text-decoration:underline;color:var(--dim)}
-#vPainel{height:100%;padding-bottom:76px}#vPainel .w{height:100%;display:flex;flex-direction:column}
+#vPainel{height:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom))}#vPainel .w{height:100%;display:flex;flex-direction:column}
 #achou{overflow-y:auto}
 #dica{display:flex;gap:10px;align-items:center;background:var(--mv);color:#fff;font-weight:600;line-height:1.25;margin-top:10px;border-radius:8px;padding:8px 8px 8px 14px}#dica[hidden]{display:none}#dica button{background:#fff;color:#7d0d39;flex:none}
 #pick{flex:1;min-height:0;display:flex;gap:8px;margin-top:10px}
@@ -164,7 +165,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{min-height:44px;d
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav{padding-bottom:env(safe-area-inset-bottom);position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
 nav div{max-width:760px;margin:auto;display:flex;padding:8px;gap:6px}nav button{flex:1 1 auto;background:none;min-height:50px;padding:6px 4px;font-size:15px}nav button[aria-current=page]{background:var(--act);color:var(--onact)}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(520px,100%);border-radius:12px;max-height:100%}
 dialog::backdrop{background:#061a1bb3}
@@ -660,5 +661,6 @@ const inicia=d=>{if(d&&d.view){view=d.view;grupo=d.grupo;cl=d.cl||0;cg=d.cg||{};
 hot?.ready?hot.ready(inicia):inicia(hot?.data);
 }
 </script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
 </body>
 </html>
