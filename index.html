@@ -52,7 +52,13 @@ body.pn header{padding-block:10px 8px}body.pn #marca img{width:104px}body.pn hea
 body.cad{--wall:light-dark(#c8adf0,#4c3482);--onwall:light-dark(#1f0d3d,#fff);--slat:light-dark(#b093de,#38245f);--deep:light-dark(#4a2a85,#291748);--act:light-dark(#5f35a8,#cdb3f3);--onact:light-dark(#fff,#1f0d3d);--soft:light-dark(#efe6fb,#30214f);--line:light-dark(#d3c0ee,#4d3b74);--dim:light-dark(#5b4a7a,#c3b2e0)}
 body.con{--wall:light-dark(#a5cff5,#1d4a78);--onwall:light-dark(#08233f,#fff);--deep:light-dark(#12467a,#0b2949);--act:light-dark(#15589b,#a5cff5);--onact:light-dark(#fff,#08233f);--soft:light-dark(#e2f0fd,#143456);--line:light-dark(#b9d6f0,#2c557f);--dim:light-dark(#3d5b7a,#a9c6e2)}
 body.con header{background:var(--deep);color:#fff}
-#vCon{padding-bottom:20px}.fx{position:sticky;top:0;background:var(--wall);padding:14px 0 10px;z-index:2}.fx .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}.fx .chips button{flex:none}.fx input{background:#fff;color:#08233f;border-color:#fff}
+#vCon{padding-bottom:20px}#bI{background:var(--deep);color:#fff;display:flex;gap:8px;align-items:center;flex:none;padding:8px 14px 8px 11px}
+.disc{background:var(--soft);border-radius:10px;padding:14px;display:grid;gap:6px;text-align:center}.disc>b{font:700 52px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.04em;color:var(--act)}
+#cam{position:relative;border-radius:12px;overflow:hidden;background:#0b1d30;height:min(46vh,300px);display:grid;place-items:center}#camV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}#cam.on #camV{opacity:1}#camL{position:relative;z-index:1}#camL[hidden]{display:none}
+.mira{position:absolute;left:5%;right:5%;top:50%;height:104px;margin-top:-52px;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 400px #0006;display:none}#cam.on .mira{display:block}.mira::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#ff4a4a;animation:lum 1.6s ease-in-out infinite}@keyframes lum{0%,100%{translate:0 -34px}50%{translate:0 34px}}
+.ct{text-align:center;font-weight:600;min-height:1.45em}.fo{display:flex!important;align-items:center;justify-content:center;min-height:50px;border-radius:8px;background:var(--soft);font-weight:600;cursor:pointer;position:relative;text-align:center;padding:8px 14px}.fo.go{background:var(--act);color:var(--onact);min-height:60px;font-size:18px}.fo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.fo:focus-within{outline:3px solid var(--ink)}
+.idi{background:var(--soft);border-radius:10px;padding:12px;display:grid;gap:10px}
+.busc{min-height:52vh;display:grid;place-content:center;justify-items:center;gap:24px;text-align:center}.cel{position:relative;width:124px;height:212px;border:7px solid var(--act);border-radius:22px;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden}.cel i{width:5px;height:84px;background:var(--ink)}.cel i:nth-child(3n){width:10px}.cel i:nth-child(4){width:3px}.cel span{position:absolute;left:0;right:0;height:5px;background:#ff4a4a;box-shadow:0 0 16px #ff4a4a;top:58px;animation:busc 1.1s ease-in-out infinite alternate}@keyframes busc{to{translate:0 82px}}@media(prefers-reduced-motion:reduce){.cel span,.mira::after{animation:none}}.fx{position:sticky;top:0;background:var(--wall);padding:14px 0 10px;z-index:2}.fx .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}.fx .chips button{flex:none}.fx input{background:#fff;color:#08233f;border-color:#fff}
 .apg h2{padding:20px 0 6px}.ap{width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:11px 0;display:flex;gap:10px;align-items:center;text-align:left}.ap b{flex:1;font-size:17px;line-height:1.2}.ap b small{display:block;font-weight:400;font-size:14px;color:var(--dim)}.ap i{font-style:normal;font-weight:600;font-size:14px;background:var(--soft);border-radius:6px;padding:5px 9px;flex:none}
 .fts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ft{display:grid;gap:7px;align-content:start}.ft>b{text-align:center}.ft>a,.ft>div{aspect-ratio:3/5;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;color:var(--act);font-weight:600;text-decoration:none;border:2px dashed var(--line)}.ft>div{padding:0;border:0;overflow:hidden}.ft img{width:100%;height:100%;object-fit:contain;display:block}.ft label,.ft>button{font-size:15px;padding:8px 6px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--soft);font-weight:600;cursor:pointer;text-align:center}
 dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:11px 0}dt{color:var(--dim)}dd{margin:0;font-weight:700;text-align:right}
@@ -161,7 +167,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{min-height:44px;d
   <div class="blk"><h2>Cópia do cadastro</h2><p class="dim">Leva os modelos e os mínimos para outro aparelho, ou guarda por segurança.</p>
     <button id="bkC">Copiar cadastro</button><textarea id="bkT" rows="3" placeholder="Cole aqui um cadastro copiado" aria-label="Cadastro copiado"></textarea><button id="bkP">Carregar cadastro colado</button></div>
 </div></section>
-<section id="vCon" hidden><div class="fx"><div class="w"><input id="cb" type="search" placeholder="Procurar celular, ex.: A54" aria-label="Procurar celular" autocomplete="off"><div class="chips" id="cm"></div></div></div><div class="w"><div id="cl"></div><p class="dim" style="padding-top:16px">Ficha montada em dezembro de 2026. Espaço para cartão e eSIM podem mudar conforme a versão do aparelho.</p></div></section>
+<section id="vCon" hidden><div class="fx"><div class="w"><div class="row" style="padding:0;gap:8px"><input id="cb" class="grow" type="search" placeholder="Procurar celular, ex.: A54" aria-label="Procurar celular" autocomplete="off"><button id="bI"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h3M17 4h3a1 1 0 0 1 1 1v3M21 16v3a1 1 0 0 1-1 1h-3M7 20H4a1 1 0 0 1-1-1v-3M7 8v8M10.5 8v8M13.5 8v8M17 8v8"/></svg>Ler IMEI</button></div><div class="chips" id="cm"></div></div></div><div class="w"><div id="cl"></div><p class="dim" style="padding-top:16px">Ficha montada em dezembro de 2026. Espaço para cartão e eSIM podem mudar conforme a versão do aparelho.</p></div></section>
 </main>
 
 <style>
@@ -448,7 +454,7 @@ sem(){const m=mods().find(x=>x.id===S.id);return topoF(m.nome,onde(m))+`<p>Este 
 loc(){const m=mods().find(x=>x.id===S.id),k=doG(m.lin,m.gan),i=k.findIndex(o=>o.id===m.id),viz=d=>doG(m.lin,m.gan+d)[0]?.nome,e=viz(-1),d=viz(1);
   return topoF(m.nome)+`<div id="cena"></div><p class="dim" id="cenaT" style="text-align:center;font-size:15px">&nbsp;</p><p><b>Linha ${m.lin+1}</b> de cima para baixo, <b>gancho ${m.gan+1}</b> da esquerda para a direita${i>0?', <b>atrás do '+esc(k[0].nome)+'</b>':''}.${e||d?' Fica '+(e&&d?'entre '+esc(e)+' e '+esc(d):'ao lado de '+esc(e||d))+'.':''}</p><div class="pe dois"><button type="button" data-x="locR">Ver de novo</button><button class="go" data-x="${conta(m)?'locC':'cad'}">${!conta(m)?'Pôr mínimos no Cadastro':contado(m)?'Contar de novo':'Contar este modelo'}</button></div>`+(conta(m)?'':'<p class="dim">Sem mínimo no Cadastro, por isso não entra na contagem.</p>')},
 ap(){const a=apDe(S.n),d=F[slug(S.n)]||{},ft0=l=>(FT[slug(S.n)]||{})[l],ft=(l,t)=>`<div class="ft"><b>${t}</b>${okId(d[l]||'')||ft0(l)?`<div><img ${okId(d[l]||'')?`data-foto="${esc(d[l])}" `:''}src="${okId(d[l]||'')?fotoDe(d[l]):`f/${ft0(l)[0]}.jpg`}" alt="${t} do ${esc(a.n)}"></div>${okId(d[l]||'')?'':`<small style="text-align:center">${ft0(l)[2]?'Desenho · ':''}<a style="all:unset;cursor:pointer;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(ft0(l)[1].replace(/ /g,'_'))}" target="_blank" rel="noopener">${ft0(l)[2]?'licença':'Autor e licença'}</a></small>`}<a style="all:unset;cursor:pointer;text-align:center;text-decoration:underline;color:var(--act);min-height:44px;line-height:44px" href="${busq(a.n,l)}" target="_blank" rel="noopener">Ver mais fotos</a>`:`<a href="${busq(a.n,l)}" target="_blank" rel="noopener">Ver fotos da ${t.toLowerCase()}</a>`}${AS?`<label>${S.up===l?'Enviando…':d[l]||ft0(l)?'Trocar foto':'Pôr foto da loja'}<input type="file" accept="image/*" data-lado="${l}" hidden></label>${d[l]?`<button type="button" data-tf="${l}">${ft0(l)?'Voltar à foto original':'Tirar foto'}</button>`:''}`:''}</div>`;
-  return topoF(a.n)+`<div class="fts">${ft('f','Frente')}${ft('t','Traseira')}</div>${ERR}`+(S.ed?`<label for="xc">Carregador<select id="xc">${op(CON,a.con)}</select></label><label for="xa">Ano de lançamento<input id="xa" inputmode="numeric" maxlength="4" value="${esc(a.ano)}"></label><label for="xs">Espaço para micro SD<select id="xs">${op(SDT,a.sd)}</select></label><label for="xh">Tipo de chip<select id="xh">${op(SIMT,a.sim)}</select></label><button type="button" class="go" data-x="apOk">Salvar correção</button>`
+  return topoF(a.n)+deImei()+`<div class="fts">${ft('f','Frente')}${ft('t','Traseira')}</div>${ERR}`+(S.ed?`<label for="xc">Carregador<select id="xc">${op(CON,a.con)}</select></label><label for="xa">Ano de lançamento<input id="xa" inputmode="numeric" maxlength="4" value="${esc(a.ano)}"></label><label for="xs">Espaço para micro SD<select id="xs">${op(SDT,a.sd)}</select></label><label for="xh">Tipo de chip<select id="xh">${op(SIMT,a.sim)}</select></label><button type="button" class="go" data-x="apOk">Salvar correção</button>`
   :`<dl><div><dt>Carregador</dt><dd>${esc(CON[a.con])}</dd></div><div><dt>Ano de lançamento</dt><dd>${esc(a.ano)}</dd></div><div><dt>Fabricante</dt><dd>${esc(a.fab)}</dd></div><div><dt>Espaço para micro SD</dt><dd>${esc(SDT[a.sd])}</dd></div><div><dt>Tipo de chip</dt><dd>${esc(SIMT[a.sim])}</dd></div></dl><button type="button" class="lk" data-x="apEd">Corrigir informação</button>`)},
 cont(){const m=mods().find(x=>x.id===S.id),k=doG(m.lin,m.gan).filter(conta);return topoF(m.nome,onde(m)+'. Quanto tem agora?')+(k.length<2?'':`<div class="chips um">${k.map(o=>`<button type="button" data-ir="${esc(o.id)}" aria-pressed="${o.id===S.id}">${contado(o)?'✓ ':''}${esc(o===k[0]?o.nome:semMarca(o.nome,k[0].nome))}</button>`).join('')}</div>`)
   +`<div id="cont"></div>${ERR}<button type="button" id="zera" data-x="zera">O que falta contar é 0</button><div class="pe dois" id="pe"><button type="button" data-x="antM">Anterior</button><button class="go" data-x="prox">OK, próximo modelo</button></div><button type="button" data-x="ok">OK e voltar ao painel</button><button type="button" class="lk" data-x="cad">Modelo errado ou faltando? Abrir no Cadastro</button>`},
@@ -463,9 +469,10 @@ esc(){const m=S.id&&M[S.id],j=S.ja&&mods().find(x=>x.id===S.ja);return topoF(m?'
 linha(){const i=S.lin,n=nG(i),pr=mods().some(m=>m.lin===i&&m.gan===n-1);return topoF('Linha '+(i+1))
   +`<div class="row"><span class="grow">Quantos ganchos tem nesta linha</span><span class="q"><button type="button" data-x="gMe" aria-label="Tirar o último gancho" ${n<2||pr?'disabled':''}>−</button><b>${n}</b><button type="button" data-x="gMa" aria-label="Colocar mais um gancho">+</button></span></div>
   <label for="outros">Digitar vários modelos de uma vez</label><textarea id="outros" rows="6" placeholder="iPhone 13&#10;iPhone 13 Pro&#10;iPhone 13 Pro Max">${esc(S.txt)}</textarea><p class="dim">Um modelo por linha de texto, da esquerda para a direita. Eles entram nos ganchos vazios.</p>${ERR}<button type="button" class="go" data-x="addL">Colocar nos ganchos</button>`}};
-function ficha(){if(S.id&&!M[S.id])return fecha();$('frm').innerHTML=TELA[S.modo]();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
-  if(S.modo==='loc')cena();if(S.modo==='cont'||S.modo==='min')rCont();if(S.modo==='esc'){rSug();$('nomeM').focus({preventScroll:true})}}
-const fecha=()=>{S=null;$('dlg').open&&$('dlg').close();render()};
+function ficha(){if(S.id&&!M[S.id])return fecha();if(S.modo!=='imei')paraCam();$('frm').innerHTML=TELA[S.modo]();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+  if(S.modo==='loc')cena();if(S.modo==='cont'||S.modo==='min')rCont();if(S.modo==='esc'){rSug();$('nomeM').focus({preventScroll:true})}
+  if(S.modo==='qual'){rQual();$('qualN').focus({preventScroll:true})}if(S.modo==='imei'){if(S.msg)erro(S.msg);if(S.semCam||SEMCAM){if(!SEMCAM){$('camL').hidden=false;dizCam('')}}else ligaCam()}}
+const fecha=()=>{paraCam();S=null;$('dlg').open&&$('dlg').close();render()};
 const erro=t=>{$('erro').textContent=t;$('erro').hidden=!t};
 let ocupado=false;
 const semCont=({conf,cont,sessao,contEm,adj,feito,...b})=>b;
@@ -491,6 +498,7 @@ async function noModelo(a,id){const m=M[id];if(!m||ocupado)return;const{lin,gan}
 async function acao(x){
   if(x==='fecha')return fecha();if(!S||ocupado||!x)return;
   const{lin,gan,id}=S,m=id&&mods().find(o=>o.id===id);
+  if(x==='imei')return abreImei();if(x==='camL')return ligaCam();if(x==='naoE'){S={modo:'qual',tac:S.im?.tac||S.tac,nome:'',err:1};return ficha()}if(x==='digitou')return digitou();
   if(x==='apEd'){S.ed=true;return ficha()}
   if(x==='apOk'){const ano=$('xa').value.trim();if(!/^20\d\d$/.test(ano))return erro('Ano no formato 2024.');const k=slug(S.n),q=S.n;await comTrava(()=>grava('fichas',k,{...F[k],x:{con:$('xc').value,ano,sd:$('xs').value,sim:$('xh').value}}));toast('Correção salva');S={modo:'ap',n:q};return ficha()}
   if(x==='volta'){const o=m||{lin,gan};return abreGan(o.lin,o.gan)}
@@ -520,7 +528,7 @@ async function acao(x){
   const l=mods(),k=l.findIndex(o=>o.id===id),pr=[...l.slice(k+1),...l.slice(0,k)].find(o=>conta(o)&&!contado(o));
   render();if(pr){if(pr.lin!==m.lin)toast('Agora a linha '+(pr.lin+1));vaiPara(pr.lin,pr.gan);abre(pr.id)}else{view='Pedido';fecha();scrollTo(0,0);toast('Levantamento completo')}
 }
-$('frm').addEventListener('submit',e=>{e.preventDefault();tenta(acao)({loc:'locC',cont:'prox',min:'minOk',esc:'usar'}[S?.modo])});
+$('frm').addEventListener('submit',e=>{e.preventDefault();tenta(acao)({loc:'locC',cont:'prox',min:'minOk',esc:'usar',imei:'digitou'}[S?.modo])});
 $('frm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S)return;const D=b.dataset;
   if(D.tf)return tenta(async()=>{const k=slug(S.n),{[D.tf]:_,...d}=F[k]||{};await comTrava(()=>grava('fichas',k,d));if(_)AS?.delete(_).catch(()=>{});ficha()})();
   if(D.a)return tenta(noModelo)(D.a,D.id);
@@ -544,6 +552,91 @@ $('frm').addEventListener('change',e=>{const l=e.target.dataset.lado,f=e.target.
 $('frm').addEventListener('focusin',e=>{if(e.target.dataset.t&&e.target.tagName==='INPUT')e.target.select()});
 $('frm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.t&&e.target.tagName==='INPUT'){e.preventDefault();avanca()}});
 $('dlg').addEventListener('cancel',e=>{e.preventDefault();fecha()});
+
+/* ---------- consulta pelo IMEI: os 8 primeiros números (TAC) dizem o modelo. O IMEI inteiro não sai do aparelho nem é guardado. ---------- */
+const TB='t/',SEMCAM=false;
+const luhn=s=>{let t=0;for(let i=0;i<s.length;i++){let d=+s[s.length-1-i];if(i%2)d=d*2>9?d*2-9:d*2;t+=d}return t%10===0};
+const inicio=s=>/^(01|35|86|98|99)/.test(s);
+/* de um texto lido no código de barras tira o IMEI; EID (chip virtual), série e código do produto ficam de fora */
+function imeiDe(txt){const s=String(txt||'').replace(/[\s\/.-]/g,'');if(/^\D{0,4}89\d{30}$/.test(s))return{outro:'eid'};
+  for(const m of s.match(/\d+/g)||[]){if(m.length===15&&inicio(m)&&luhn(m)||(m.length===14||m.length===16)&&inicio(m))return{imei:m};
+    if(m.length===30||m.length===32){const a=m.slice(0,15);if(inicio(a)&&luhn(a))return{imei:a}}}
+  return s?{outro:'x'}:null}
+const tacs=new Map();
+async function modeloDe(tac){const g=F['tac-'+tac];if(g?.m)return{n:g.m,d:g.m,loja:1};const p=tac.slice(0,3);
+  if(!tacs.has(p)){const r=await fetch(TB+p+'.json');if(r.status===404)tacs.set(p,null);else if(!r.ok)throw Error('rede');else tacs.set(p,await r.json())}
+  const b=tacs.get(p);if(!b)return null;const q=tac.slice(3);let i=0,f=b.t.length/8-1;
+  while(i<=f){const m=i+f>>1,c=b.t.substr(m*8,5);if(c===q){const v=b.n[parseInt(b.t.substr(m*8+5,3),36)],k=v.match(/^([=~!])(\d+)(?:~(.*))?$/);return k?{n:AP[+k[2]].n,d:k[3]||AP[+k[2]].n,av:k[1]==='!'}:{d:v}}if(c<q)i=m+1;else f=m-1}
+  return null}
+async function consultaImei(im){const tac=im.slice(0,8);paraCam();S={modo:'busca',tac};ficha();const eu=S,t0=Date.now();let r,e;try{r=await modeloDe(tac)}catch(x){e=1}
+  await new Promise(o=>setTimeout(o,Math.max(0,1100-(Date.now()-t0))));if(S!==eu)return;
+  if(e){S={modo:'imei',semCam:1,msg:'Não consegui consultar. Confira a internet e tente de novo.',v:im};return ficha()}
+  S=!r?{modo:'qual',tac,nome:''}:r.n?{modo:'ap',n:r.n,im:{tac,...r}}:{modo:'semf',tac,d:r.d};ficha()}
+/* câmera */
+const cam={s:null,on:false,z:0};let bd=null,zxP=null,som=null;
+const carregaZX=()=>zxP||=new Promise((o,e)=>{if(window.ZXing)return o(window.ZXing);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.integrity='sha384-BzBxP10ZE72aitqj5UMmUsbKFliP/DZqA8Wq+BNNhlIJDGoEd1tpkMYXOg9+n6sB';s.crossOrigin='anonymous';s.onload=()=>o(window.ZXing);s.onerror=()=>{zxP=null;s.remove();e(Error('leitor'))};document.head.append(s)});
+let zr=null;
+async function preparaLeitor(){if(bd||zr)return;
+  if('BarcodeDetector'in window)try{const f=(await BarcodeDetector.getSupportedFormats()).filter(x=>['code_128','code_39','itf','qr_code','data_matrix'].includes(x));if(f.includes('code_128')){bd=new BarcodeDetector({formats:f});return}}catch{}
+  const Z=await carregaZX(),faz=(forte,q)=>{const h=new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,q]]);if(forte)h.set(Z.DecodeHintType.TRY_HARDER,true);const r=new Z.MultiFormatReader();r.setHints(h);return r},b=Z.BarcodeFormat;
+  zr={Z,r:faz(false,[b.CODE_128,b.CODE_39]),f:faz(true,[b.CODE_128,b.CODE_39,b.ITF]),q:faz(false,[b.QR_CODE,b.DATA_MATRIX])}}
+const leZX=(cv,k)=>{const r=zr[k];try{return r.decodeWithState(new zr.Z.BinaryBitmap(new zr.Z.HybridBinarizer(new zr.Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch{return null}finally{try{r.reset()}catch{}}};
+const cvL=document.createElement('canvas');
+async function leQuadro(v){const w=v.videoWidth,h=v.videoHeight;if(!w)return[];
+  if(bd)return(await bd.detect(v)).map(x=>x.rawValue);
+  const sw=w*.92,sh=h*.4,e=Math.min(1,1100/sw);cvL.width=sw*e|0;cvL.height=sh*e|0;cvL.getContext('2d',{willReadFrequently:true}).drawImage(v,(w-sw)/2,(h-sh)/2,sw,sh,0,0,cvL.width,cvL.height);
+  const t=leZX(cvL,++cam.z%5?'r':'q');return t?[t]:[]}
+const dizCam=t=>{const e=$('camT');if(e&&e.textContent!==t)e.textContent=t};
+function paraCam(){cam.on=false;cam.s?.getTracks().forEach(t=>t.stop());cam.s=null}
+async function ligaCam(){const eu=S;if(SEMCAM||!$('camV'))return;paraCam();$('camL').hidden=true;dizCam('Abrindo a câmera…');
+  try{som||=new(window.AudioContext||window.webkitAudioContext)();som.resume?.()}catch{}
+  try{if(!navigator.mediaDevices?.getUserMedia)throw Error('nao');const p=preparaLeitor();p.catch(()=>{});
+    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    if(S!==eu||!$('camV'))return s.getTracks().forEach(t=>t.stop());
+    cam.s=s;const v=$('camV');v.srcObject=s;await v.play();$('cam').classList.add('on');
+    const tr=s.getVideoTracks()[0],c=tr.getCapabilities?.()||{};if(c.focusMode?.includes?.('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});if(c.zoom?.max>=1.5)tr.applyConstraints({advanced:[{zoom:Math.min(1.6,c.zoom.max)}]}).catch(()=>{});
+    await p;if(S!==eu)return;cam.on=true;dizCam('Mire no código de barras do IMEI');gira(eu)
+  }catch(x){if(S!==eu)return;paraCam();$('cam')?.classList.remove('on');if($('camL'))$('camL').hidden=false;
+    dizCam(x?.message==='leitor'?'O leitor não carregou. Confira a internet e tente de novo.':x?.name==='NotAllowedError'||x?.message==='nao'?'A câmera não foi liberada aqui. Libere a câmera para este site, tire uma foto do código ou digite o IMEI.':'Não consegui abrir a câmera. Tire uma foto do código ou digite o IMEI.')}}
+async function gira(eu){if(!cam.on||S!==eu)return;let l=[];try{l=await leQuadro($('camV'))}catch{}
+  if(!cam.on||S!==eu)return;const a=l.map(imeiDe).filter(Boolean),b=a.find(x=>x.imei);
+  if(b){bipe();return consultaImei(b.imei)}
+  if(a.length){dizCam(a.some(x=>x.outro==='eid')?'Este é o EID. Mire no código do IMEI':'Este é outro código. Mire no que está junto do IMEI');cam.av=Date.now()}else if(cam.av&&Date.now()-cam.av>1800){cam.av=0;dizCam('Mire no código de barras do IMEI')}
+  setTimeout(()=>requestAnimationFrame(()=>gira(eu)),bd?90:50)}
+const bipe=()=>{navigator.vibrate?.(60);try{const o=som.createOscillator(),g=som.createGain();o.frequency.value=1750;g.gain.value=.08;o.connect(g).connect(som.destination);o.start();o.stop(som.currentTime+.09)}catch{}};
+/* foto: procura o código na imagem inteira e depois em faixas, porque a tela do *#06# mostra vários juntos */
+async function leFoto(f){await preparaLeitor();const b=await createImageBitmap(f);let outro=null;
+  const ve=t=>{const r=imeiDe(t);if(r?.imei)return r.imei;if(r)outro=r.outro;return null};
+  if(bd){for(const x of await bd.detect(b)){const i=ve(x.rawValue);if(i)return{imei:i}}}
+  else for(const giro of[0,1]){const W=giro?b.height:b.width,H=giro?b.width:b.height;
+    for(const larg of[1600,1000])for(const n of[1,3,6,10,16]){const e=Math.min(1,larg/W),fx=H/n*(n>1?1.6:1);
+      for(let k=0;k<n;k++){const y=n>1?Math.max(0,Math.min(H-fx,(k+.5)*H/n-fx/2)):0;cvL.width=W*e|0;cvL.height=Math.max(20,Math.min(H,fx)*e|0);const c=cvL.getContext('2d',{willReadFrequently:true});c.save();c.scale(e,e);c.translate(0,-y);if(giro){c.translate(W,0);c.rotate(Math.PI/2)}c.drawImage(b,0,0);c.restore();
+        const i=ve(leZX(cvL,'f'));if(i)return{imei:i}}
+      await new Promise(r=>setTimeout(r))}}
+  return{outro}}
+const ICB='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h3M17 4h3a1 1 0 0 1 1 1v3M21 16v3a1 1 0 0 1-1 1h-3M7 20H4a1 1 0 0 1-1-1v-3M7 8v8M10.5 8v8M13.5 8v8M17 8v8"/></svg>';
+const deImei=()=>S.im?`<div class="idi"><p><b>${S.im.loja?'Modelo guardado pela loja':'Pelo IMEI, é o '+esc(S.im.d)}</b>${S.im.av?'<br>Esta é outra versão do '+esc(S.n)+'. A película pode ser diferente: compare antes de vender.':''}</p><div class="g4"><button type="button" class="go" data-x="imei">Ler outro IMEI</button><button type="button" data-x="naoE">Não é este</button></div></div>`:'';
+Object.assign(TELA,{
+imei(){return topoF('Descobrir o modelo')+`<div class="disc"><b>*#06#</b><p>No celular que você quer descobrir, abra o <b>telefone</b> e digite este código. O IMEI aparece sozinho, sem ligar.</p></div>`
+  +(SEMCAM?'':`<div id="cam"><video id="camV" playsinline muted autoplay aria-label="Imagem da câmera"></video><i class="mira"></i><button type="button" class="go" id="camL" data-x="camL" hidden>Ligar a câmera</button></div><p id="camT" role="status" class="ct"></p>`)
+  +`<label class="${SEMCAM?'go fo':'fo'}" for="fotoI">Tirar foto do código de barras<input type="file" id="fotoI" accept="image/*" capture="environment"></label>${SEMCAM?'<p class="dim">Por este link a câmera ao vivo é bloqueada pelo Google. A foto funciona.</p>':''}
+  <label for="imeiN">Ou digite o IMEI</label><div class="row" style="padding:0"><input id="imeiN" class="grow" inputmode="numeric" autocomplete="off" maxlength="22" placeholder="15 números" value="${esc(S.v||'')}"><button class="go">Consultar</button></div>${ERR}
+  <details><summary>O código não funcionou?</summary><p><b>iPhone:</b> Ajustes, Geral, Sobre. Desça até IMEI.</p><p><b>Android:</b> Configurações, Sobre o telefone.</p><p><b>Aparelho desligado:</b> olhe a etiqueta da caixa. Em muitos iPhones, também vem gravado na gavetinha do chip.</p><p>Com dois chips aparecem dois IMEIs. Qualquer um serve.</p></details>
+  <p class="dim">O IMEI não fica guardado. Lista de modelos: <a href="https://github.com/MoazEb/tac-database" target="_blank" rel="noopener">tac-database</a>, licença MIT.</p>`},
+busca(){return topoF('Consultando')+`<div class="busc" role="status"><div class="cel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div><p><b>Procurando o modelo…</b><br><span class="dim">IMEI que começa com ${esc(S.tac)}</span></p></div>`},
+semf(){return topoF(S.d)+`<div class="idi"><p>Pelo IMEI, é este aparelho. Ele ainda <b>não tem ficha na consulta</b>.</p></div><a class="a" href="${busq(S.d,'f')}" target="_blank" rel="noopener">Ver fotos na internet</a><button type="button" class="go" data-x="imei">Ler outro IMEI</button><button type="button" data-x="naoE">Não é este</button>`},
+qual(){const q=S.nome.trim().toLowerCase().split(/\s+/).filter(Boolean);return topoF('Qual é o modelo?')+`<p>${S.err?'Escolha o modelo certo.':'Este IMEI não está na lista. Se você souber o modelo, escolha aqui.'} Da próxima vez ele aparece sozinho.</p><input id="qualN" autocomplete="off" placeholder="Ex.: A54" aria-label="Procurar modelo" value="${esc(S.nome)}"><div class="chips" id="qualL"></div><button type="button" data-x="imei">Ler outro IMEI</button>`}});
+const rQual=()=>{const q=S.nome.trim().toLowerCase().split(/\s+/).filter(Boolean);$('qualL').innerHTML=q.length?AP.filter(a=>q.every(w=>(cheio(a.n)+' '+a.n).toLowerCase().includes(w))).slice(0,24).map(a=>`<button type="button" data-qual="${esc(a.n)}">${esc(a.n)}</button>`).join('')||'<p class="dim">Nenhum modelo com esse nome.</p>':''};
+const abreImei=()=>{S={modo:'imei'};ficha()};
+async function digitou(){const s=($('imeiN').value||'').replace(/\D/g,'');S.v=s;if(s.length<15&&s.length!==14)return erro(s?`O IMEI tem 15 números. Você digitou ${s.length}.`:'Digite os 15 números do IMEI.');
+  if(s.length===15&&!luhn(s))return erro('Algum número está trocado. Confira o IMEI e digite de novo.');if(s.length>16)return erro('O IMEI tem 15 números. Digite só um deles.');return consultaImei(s)}
+$('frm').addEventListener('change',async e=>{const f=e.target.id==='fotoI'&&e.target.files?.[0];if(!f)return;paraCam();const eu=S={modo:'busca',tac:'',foto:1};$('frm').innerHTML=topoF('Lendo a foto')+TELA.busca().replace(/^.*?(?=<div class="busc")/s,'').replace(/<br>.*?<\/span>/s,'');
+  let r={};try{r=await leFoto(f)}catch(x){r={falha:1}}if(S!==eu)return;if(r.imei){bipe();return consultaImei(r.imei)}
+  S={modo:'imei',semCam:1,msg:r.falha?'Não consegui ler a foto. Tente de novo ou digite o IMEI.':r.outro==='eid'?'Na foto só achei o EID. Tire outra, bem perto do código do IMEI.':'Não achei o código do IMEI na foto. Chegue mais perto, sem reflexo, ou digite o número.'};ficha()});
+$('frm').addEventListener('input',e=>{if(e.target.id==='qualN'){S.nome=e.target.value;rQual()}else if(e.target.id==='imeiN')erro('')});
+$('frm').addEventListener('click',e=>{const n=e.target.closest('[data-qual]')?.dataset.qual;if(n)tenta(async()=>{const tac=S.tac;await grava('fichas','tac-'+tac,{m:n});toast('Guardado para a próxima vez');S={modo:'ap',n,im:{tac,n,d:n,loja:1}};ficha()})()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam.s){paraCam();$('cam')?.classList.remove('on');if($('camL'))$('camL').hidden=false;dizCam('Câmera pausada')}});
+$('bI').onclick=abreImei;
 
 /* ---------- botões ---------- */
 let simF;const pergunta=(t,b,f,bom)=>{$('cT').textContent=t;$('cS').textContent=b;$('cS').className=(b==='Remover'?'rem':bom?'go':'bad')+' grow';simF=f;$('conf').showModal()};
