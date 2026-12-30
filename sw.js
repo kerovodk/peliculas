@@ -1,5 +1,5 @@
 /* Abre sem internet. A página vem sempre da rede quando dá; os dados da contagem nunca passam por aqui. */
-const V='793a169573',CASCA='casca-'+V,FOTOS='fotos-1',FONTES='fontes-1',IMEI='imei-1';
+const V='361cf14f63',CASCA='casca-'+V,FOTOS='fotos-1',FONTES='fontes-1',IMEI='imei-1';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CASCA).then(c=>c.addAll(['./','manifest.webmanifest','icones/192.png'].map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('casca-')&&n!==CASCA).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const guarda=(n,q,r)=>{if(r&&(r.ok||r.type==='opaque')){const c=r.clone();return caches.open(n).then(x=>x.put(q,c)).catch(()=>{})}};
